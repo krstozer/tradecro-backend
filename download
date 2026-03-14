@@ -1,0 +1,22 @@
+# .env.test — loaded automatically during test runs
+NODE_ENV=test
+PORT=3001
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=tradecro_test
+DB_USER=tradecro
+DB_PASSWORD=testpassword
+
+JWT_SECRET=testsecret_not_for_production
+JWT_EXPIRES_IN=1h
+
+# Disable external services in tests
+AWS_REGION=us-east-1
+S3_BUCKET_NAME=test-bucket
+
+# Allow all origins in test
+WEB_ORIGIN_PROD=http://localhost:3000
+WEB_ORIGIN_STAGING=http://localhost:3001
+
+MAX_FILE_SIZE_MB=10

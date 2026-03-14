@@ -1,0 +1,39 @@
+# TradeCRO Backend API
+
+Internal trading platform for CRONIMET group.
+
+## Setup
+
+```bash
+cp .env.example .env
+# Fill in your values in .env
+npm install
+npm run dev
+```
+
+## API Endpoints
+
+### Auth
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- GET  /api/v1/auth/me
+
+### Users (Admin)
+- GET  /api/v1/users
+- GET  /api/v1/users/:id
+- POST /api/v1/users/link-supplier-trader
+
+### Posts
+- GET    /api/v1/posts              (filtered feed)
+- GET    /api/v1/posts/:id
+- POST   /api/v1/posts              (supplier creates)
+- PATCH  /api/v1/posts/:id/approve  (linked trader)
+- PATCH  /api/v1/posts/:id/reject   (linked trader)
+
+### Offers
+- POST /api/v1/offers/:postId/feedback  (trader sends interest/question)
+
+## Roles
+- **supplier** — creates posts, linked to one trader
+- **trader**   — approves posts, sends feedback, sees supplier identity
+- **admin**    — full access, activates accounts, links suppliers

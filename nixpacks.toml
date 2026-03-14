@@ -1,0 +1,3 @@
+-- Rollback: 008_create_device_tokens.sql
+
+DROP TABLE IF EXISTS device_tokens;

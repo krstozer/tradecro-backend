@@ -1,0 +1,12 @@
+# nixpacks.toml
+# Railway uses Nixpacks to build the app.
+# This runs DB migrations automatically on each deploy.
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "postgresql_16"]
+
+[phases.install]
+cmds = ["npm ci --omit=dev"]
+
+[start]
+cmd = "node src/index.js"
